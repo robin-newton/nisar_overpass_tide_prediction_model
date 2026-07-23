@@ -1,0 +1,11 @@
+outputs/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+.env
+.vscode/

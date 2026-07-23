@@ -1,0 +1,71 @@
+# =============================================================================
+# NISAR overpass x tide coordination model -- Rachel Carson Reserve
+# Implements Sea to Stars Research Blueprint, Part VI.4
+# =============================================================================
+# Every parameter that could change an output number lives here, not in code.
+
+site:
+  name: "Rachel Carson Reserve (NCNERR)"
+  short_label: "RCR"
+  # Approximate centroid of the LiDAR study area (Bird Shoal, Town Marsh,
+  # Carrot Island, Horse Island). Used ONLY for (a) spatial intersection with
+  # NISAR track/frames and (b) solar geometry. Not used for any radiometry.
+  lat: 34.6960
+  lon: -76.6180
+  timezone: "America/New_York"   # NB: EDT -> EST transition on 2026-11-01
+
+window:
+  start: "2026-04-01"
+  end: "2027-01-31"
+
+tides:
+  # NOAA CO-OPS station 8656483 = Beaufort, Duke Marine Lab, NC (Pivers Island),
+  # immediately adjacent to the reserve. Verified accepted datums station.
+  station_id: "8656483"
+  datum: "MLLW"
+  units: "metric"        # metric -> metres
+  interval_minutes: 6    # 6-min predicted series, for interpolation at overpass
+
+overpasses:
+  # Source strategy:
+  #   asf    -> derive anchors from real NISAR granules in the ASF archive
+  #   config -> use the manual anchors listed below (fallback / reproducibility)
+  anchor_source: "config"
+  repeat_days: 12               # NISAR exact repeat cycle
+  search_radius_km: 5          # radius around site centroid for ASF granule search
+  # Manual anchors: one real acquisition per covering track. Fill these in from
+  # ASF Vertex if anchor_source: config. `time` MUST be UTC (ISO 8601).
+  manual_anchors:
+    - {track: 69,  direction: "DESCENDING", time: "2026-07-12T23:54:07Z"}
+    - {track: 90,  direction: "ASCENDING",  time: "2026-07-14T10:21:49Z"}
+    - {track: 162, direction: "ASCENDING",  time: "2026-07-19T10:13:53Z"}
+    - {track: 170, direction: "DESCENDING", time: "2026-07-20T00:01:51Z"}
+  # - {track: 133, direction: "DESCENDING", time: "2026-07-18T11:07:42Z"}
+  # - {track: 47,  direction: "ASCENDING",  time: "2026-07-21T23:04:15Z"}
+
+constraints:
+  # --- VI.4 joint constraint, as written in the proposal ---
+  low_tide_window_hours: 1.0    # drone flight within +/- 1 h of a low tide
+  overpass_window_days: 3       # drone flight within +/- 3 d of the overpass
+  # --- flyability of the DRONE FLIGHT (not of the overpass) ---
+  # FAA 14 CFR 107.29 permits daylight and civil-twilight operations
+  # (civil twilight = sun altitude >= -6 deg) with anti-collision lighting.
+  # Set to 0.0 to restrict to strict daylight (sunrise-sunset).
+  min_sun_altitude_deg: -6.0
+  # Optional hard clock limits on field ops (local time). null = no limit.
+  earliest_local_hour: null
+  latest_local_hour: null
+
+  # --- how "near low tide" is judged for the OVERPASS itself ---
+  # An overpass is flagged near-low if |offset to nearest low tide| <= this.
+  overpass_near_low_hours: 1.5
+
+analysis:
+  # Spring/neap context: tidal range of the day containing the overpass,
+  # expressed as a percentile of all daily ranges in the window.
+  spring_neap_percentile_high: 0.75
+  spring_neap_percentile_low: 0.25
+
+output:
+  dir: "outputs"
+  cache_dir: "data/raw"

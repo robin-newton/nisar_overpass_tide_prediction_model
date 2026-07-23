@@ -1,0 +1,7 @@
+name: nisar_tide
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+prefix: /opt/miniconda3/envs/nisar_tide
