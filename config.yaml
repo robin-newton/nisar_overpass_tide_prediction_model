@@ -16,7 +16,7 @@ site:
 
 window:
   start: "2026-04-01"
-  end: "2027-01-31"
+  end: "2027-02-28"
 
 tides:
   # NOAA CO-OPS station 8656483 = Beaufort, Duke Marine Lab, NC (Pivers Island),
