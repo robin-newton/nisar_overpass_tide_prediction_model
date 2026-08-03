@@ -10,3 +10,4 @@ __pycache__/
 .env
 .vscode/
 FILE_INDEX.md
+create_conda_lockfile.py /

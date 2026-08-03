@@ -1,7 +1,0 @@
-# Pinned for reproducibility. Python >= 3.11 (zoneinfo, PEP 604 unions).
-pandas==2.2.3
-requests==2.32.3
-PyYAML==6.0.2
-plotly==5.24.1
-asf-search==8.1.2   # only needed when overpasses.anchor_source == "asf"
-pytest==8.3.3       # tests only
