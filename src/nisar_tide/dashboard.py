@@ -157,7 +157,7 @@ def render(
         annotation_position="top left",
     )
     fig2.update_layout(
-        title="What the satellite saw (x) vs. what we can fly (y)",
+        title="What the satellite saw (x) vs. what I can fly (y)",
         xaxis_title="Overpass offset from nearest low tide (h; negative = before low)",
         yaxis_title="Best candidate flight: offset from low tide (min)",
         height=420,
@@ -268,7 +268,6 @@ def render(
     {cfg['site']['name']} · {cfg['window']['start']} to {cfg['window']['end']} ·
     tides from NOAA CO-OPS station {cfg['tides']['station_id']}
     (Beaufort, Duke Marine Lab), datum {cfg['tides']['datum']} ·
-    implements Research Blueprint Part VI.4
   </div>
 
   <div class="cards">
