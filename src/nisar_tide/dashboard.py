@@ -267,7 +267,7 @@ def render(
   <div class="sub">
     {cfg['site']['name']} · {cfg['window']['start']} to {cfg['window']['end']} ·
     tides from NOAA CO-OPS station {cfg['tides']['station_id']}
-    (Beaufort, Duke Marine Lab), datum {cfg['tides']['datum']} ·
+    (Beaufort, Duke Marine Lab), datum {cfg['tides']['datum']} 
   </div>
 
   <div class="cards">

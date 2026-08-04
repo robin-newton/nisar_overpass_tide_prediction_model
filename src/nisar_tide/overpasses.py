@@ -366,7 +366,7 @@ def verify_against_archive(
     if extra:
         notes.append(
             f"Tracks {sorted(extra)} have archive granules but do not appear in the "
-            "Observation Plan for this site. Treat their future overpasses as "
+            "Observation Plan for this site. Treat these future overpasses as "
             "unconfirmed -- the plan may have been revised."
         )
 
