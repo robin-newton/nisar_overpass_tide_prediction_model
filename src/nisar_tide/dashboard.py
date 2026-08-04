@@ -209,6 +209,8 @@ def render(
         )
 
     notes_html = "".join(f"<li>{n_}</li>" for n_ in notes) or "<li>None.</li>"
+    fig1_json = fig.to_json()
+    fig2_json = fig2.to_json()
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -379,8 +381,10 @@ function draw() {{
 ['fdir','fmet','fnear','fmax'].forEach(id =>
   document.getElementById(id).addEventListener('input', draw));
 
-Plotly.newPlot('fig1', {fig.to_json()}.data, {fig.to_json()}.layout, {{responsive:true}});
-Plotly.newPlot('fig2', {fig2.to_json()}.data, {fig2.to_json()}.layout, {{responsive:true}});
+const F1 = {fig1_json};
+Plotly.newPlot('fig1', F1.data, F1.layout, {{responsive:true}});
+const F2 = {fig2_json};
+Plotly.newPlot('fig2', F2.data, F2.layout, {{responsive:true}});
 draw();
 </script>
 </body>

@@ -66,8 +66,8 @@ theme_rcr <- function(base_size = 11) {
 
 cap <- paste0(
   "Overpasses propagated by exact 12-day repeat from archive anchors; tides are ",
-  "NOAA CO-OPS astronomical predictions\n(station 8656483, MLLW) and exclude wind ",
-  "setup and surge.",
+  "NOAA CO-OPS astronomical predictions\n(station 8656483, Mean Lower Low Water) 
+  and exclude wind ", "setup and surge.",
   if (demo) "  *** SYNTHETIC DEMONSTRATION DATA - NOT REAL ***" else ""
 )
 
